@@ -1,0 +1,15 @@
+﻿<Window x:Class="PCBuilder.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Собери сам" Height="600" Width="1000">
+    <Grid>
+        <TabControl>
+            <TabItem Header="Сборка">
+                <Frame Source="PartsSelectionPage.xaml" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+            <TabItem Header="Сохранённые сборки">
+                <Frame Source="SavedAssembliesPage.xaml" NavigationUIVisibility="Hidden"/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

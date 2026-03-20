@@ -1,0 +1,62 @@
+﻿<Page x:Class="PCBuilder.SavedAssembliesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="SavedAssembliesPage" Loaded="Page_Loaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="5"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Список сборок -->
+        <ListView x:Name="lvAssemblies" Grid.Column="0" Margin="5"
+                  SelectionChanged="lvAssemblies_SelectionChanged">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="5">
+                        <StackPanel>
+                            <TextBlock Text="{Binding name}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding author}" Foreground="Gray"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch"/>
+
+        <!-- Детали выбранной сборки -->
+        <Grid Grid.Column="2" Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Комплектующие сборки" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <ListView x:Name="lvAssemblyParts" Grid.Row="1"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="5">
+                            <StackPanel>
+                                <TextBlock Text="{Binding name}" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding price, StringFormat={}{0:C}}" Foreground="Blue"/>
+                                <TextBlock Text="{Binding parttype_.name}" FontSize="11" Foreground="DarkGray"/>
+                                <!-- Характеристики -->
+                                <TextBlock Text="{Binding Characteristics}" FontSize="11" Foreground="Black" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10">
+                <TextBlock Text="Общая цена: " FontSize="16" FontWeight="Bold"/>
+                <TextBlock x:Name="tbTotalPrice" FontSize="16" Foreground="Red" FontWeight="Bold"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>
